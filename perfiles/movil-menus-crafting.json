@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "movil-menus-crafting",
+  "nombre": "Menús / Crafting",
+  "descripcion": "Pantalla casi limpia: el dedo hace de ratón (trackpad) para ventanas, mercado, retainers y plugins.",
+  "dispositivo": "movil",
+  "modoTactil": "trackpad",
+  "opacidad": 0.5,
+  "elementos": [
+    { "id": "clic-der", "tipo": "boton", "x": 0.95, "y": 0.80, "tam": 0.09, "etiqueta": "Clic D", "accion": { "tipo": "raton", "boton": "derecho" } },
+    { "id": "rueda-arriba", "tipo": "boton", "x": 0.95, "y": 0.56, "tam": 0.08, "etiqueta": "▲", "repetir": true, "accion": { "tipo": "raton", "boton": "ruedaArriba" } },
+    { "id": "rueda-abajo", "tipo": "boton", "x": 0.95, "y": 0.66, "tam": 0.08, "etiqueta": "▼", "repetir": true, "accion": { "tipo": "raton", "boton": "ruedaAbajo" } },
+
+    { "id": "craft-1", "tipo": "boton", "x": 0.06, "y": 0.50, "tam": 0.09, "etiqueta": "1", "accion": { "tipo": "tecla", "teclas": ["1"] } },
+    { "id": "craft-2", "tipo": "boton", "x": 0.06, "y": 0.62, "tam": 0.09, "etiqueta": "2", "accion": { "tipo": "tecla", "teclas": ["2"] } },
+    { "id": "craft-3", "tipo": "boton", "x": 0.06, "y": 0.74, "tam": 0.09, "etiqueta": "3", "accion": { "tipo": "tecla", "teclas": ["3"] } },
+    { "id": "craft-4", "tipo": "boton", "x": 0.06, "y": 0.86, "tam": 0.09, "etiqueta": "4", "accion": { "tipo": "tecla", "teclas": ["4"] } },
+
+    { "id": "plugins", "tipo": "boton", "forma": "redondeado", "x": 0.30, "y": 0.06, "tam": 0.07, "etiqueta": "Plugins", "accion": { "tipo": "texto", "texto": "/xlplugins" } },
+    { "id": "cerrar", "tipo": "boton", "forma": "redondeado", "x": 0.40, "y": 0.06, "tam": 0.07, "etiqueta": "Esc", "accion": { "tipo": "tecla", "teclas": ["ESCAPE"] } },
+    { "id": "modo-tactil", "tipo": "boton", "forma": "redondeado", "x": 0.50, "y": 0.06, "tam": 0.07, "etiqueta": "Táctil", "accion": { "tipo": "modoTactil", "modo": "siguiente" } },
+
+    { "id": "chat", "tipo": "barraChat", "x": 0.05, "y": 0.06, "tam": 0.08, "etiqueta": "Chat" },
+    { "id": "ir-explorar", "tipo": "boton", "forma": "redondeado", "x": 0.95, "y": 0.06, "tam": 0.08, "etiqueta": "Explorar", "accion": { "tipo": "perfil", "perfil": "movil-exploracion" } }
+  ]
+}

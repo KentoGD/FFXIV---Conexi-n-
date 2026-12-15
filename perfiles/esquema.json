@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KentoGD/FFXIV---Conexi-n-/perfiles/esquema.json",
+  "title": "Perfil de controles de FFXIV Conexión",
+  "type": "object",
+  "required": ["version", "id", "nombre", "dispositivo", "modoTactil", "elementos"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "nombre": { "type": "string", "minLength": 1 },
+    "descripcion": { "type": "string" },
+    "dispositivo": { "enum": ["movil", "tablet", "firetv", "cualquiera"] },
+    "modoTactil": { "enum": ["trackpad", "directo", "camara", "ninguno"] },
+    "opacidad": { "type": "number", "minimum": 0.1, "maximum": 1, "default": 0.6 },
+    "elementos": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/elemento" }
+    }
+  },
+  "$defs": {
+    "elemento": {
+      "type": "object",
+      "required": ["id", "tipo", "x", "y", "tam"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "tipo": { "enum": ["boton", "stick", "cruceta", "abxy", "barraChat"] },
+        "x": { "type": "number", "minimum": 0, "maximum": 1, "description": "Centro horizontal, relativo al ancho" },
+        "y": { "type": "number", "minimum": 0, "maximum": 1, "description": "Centro vertical, relativo al alto" },
+        "tam": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Tamaño relativo al lado corto de la pantalla" },
+        "etiqueta": { "type": "string" },
+        "icono": { "type": "string" },
+        "forma": { "enum": ["circulo", "redondeado"], "default": "circulo" },
+        "lado": { "enum": ["izquierdo", "derecho"], "description": "Solo para stick" },
+        "repetir": { "type": "boolean", "default": false, "description": "Mantener pulsado = mantener la tecla" },
+        "accion": { "$ref": "#/$defs/accion" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "tipo": { "const": "boton" } } },
+          "then": { "required": ["accion"] }
+        },
+        {
+          "if": { "properties": { "tipo": { "const": "stick" } } },
+          "then": { "required": ["lado"] }
+        }
+      ]
+    },
+    "accion": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "teclas"],
+          "properties": {
+            "tipo": { "const": "tecla" },
+            "teclas": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": { "$ref": "#/$defs/tecla" },
+              "description": "Se pulsan en orden y se sueltan al revés (combinación)"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "boton"],
+          "properties": {
+            "tipo": { "const": "mando" },
+            "boton": {
+              "enum": ["A", "B", "X", "Y", "LB", "RB", "LT", "RT", "BACK", "START", "LS", "RS",
+                       "ARRIBA", "ABAJO", "IZQUIERDA", "DERECHA", "GUIA"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "texto"],
+          "properties": {
+            "tipo": { "const": "texto" },
+            "texto": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "enviar": { "type": "boolean", "default": true, "description": "Pulsar Intro al final" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "boton"],
+          "properties": {
+            "tipo": { "const": "raton" },
+            "boton": { "enum": ["izquierdo", "derecho", "central", "ruedaArriba", "ruedaAbajo"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "perfil"],
+          "properties": {
+            "tipo": { "const": "perfil" },
+            "perfil": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "modo"],
+          "properties": {
+            "tipo": { "const": "modoTactil" },
+            "modo": { "enum": ["trackpad", "directo", "camara", "ninguno", "siguiente"] }
+          }
+        }
+      ]
+    },
+    "tecla": {
+      "type": "string",
+      "description": "Nombre de tecla: letra/número, F1-F12, o especial",
+      "pattern": "^([A-Z0-9]|F([1-9]|1[0-2])|CTRL|SHIFT|ALT|ENTER|ESCAPE|TAB|SPACE|BACKSPACE|DELETE|INSERT|HOME|END|PAGEUP|PAGEDOWN|UP|DOWN|LEFT|RIGHT|MINUS|EQUALS|SLASH|NUMPAD[0-9]|NUMPAD_PLUS|NUMPAD_MINUS|NUMPAD_MULTIPLY|NUMPAD_DIVIDE|NUMPAD_DECIMAL)$"
+    }
+  }
+}

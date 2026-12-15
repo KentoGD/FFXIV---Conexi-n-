@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "movil-exploracion",
+  "nombre": "Exploración",
+  "descripcion": "Andar, hablar con NPCs, misiones y combate sencillo. Mando a la izquierda, acciones a la derecha.",
+  "dispositivo": "movil",
+  "modoTactil": "camara",
+  "opacidad": 0.6,
+  "elementos": [
+    { "id": "stick-mov", "tipo": "stick", "lado": "izquierdo", "x": 0.12, "y": 0.70, "tam": 0.32 },
+    { "id": "abxy", "tipo": "abxy", "x": 0.88, "y": 0.72, "tam": 0.30 },
+
+    { "id": "accion-1", "tipo": "boton", "x": 0.70, "y": 0.86, "tam": 0.11, "etiqueta": "1", "accion": { "tipo": "tecla", "teclas": ["1"] } },
+    { "id": "accion-2", "tipo": "boton", "x": 0.70, "y": 0.68, "tam": 0.11, "etiqueta": "2", "accion": { "tipo": "tecla", "teclas": ["2"] } },
+    { "id": "accion-3", "tipo": "boton", "x": 0.76, "y": 0.52, "tam": 0.11, "etiqueta": "3", "accion": { "tipo": "tecla", "teclas": ["3"] } },
+    { "id": "accion-4", "tipo": "boton", "x": 0.86, "y": 0.44, "tam": 0.11, "etiqueta": "4", "accion": { "tipo": "tecla", "teclas": ["4"] } },
+
+    { "id": "objetivo", "tipo": "boton", "x": 0.96, "y": 0.44, "tam": 0.09, "etiqueta": "Obj.", "accion": { "tipo": "tecla", "teclas": ["TAB"] } },
+    { "id": "interactuar", "tipo": "boton", "x": 0.58, "y": 0.86, "tam": 0.10, "etiqueta": "Usar", "accion": { "tipo": "tecla", "teclas": ["NUMPAD0"] } },
+    { "id": "saltar", "tipo": "boton", "x": 0.28, "y": 0.86, "tam": 0.09, "etiqueta": "Saltar", "accion": { "tipo": "tecla", "teclas": ["SPACE"] } },
+
+    { "id": "mapa", "tipo": "boton", "forma": "redondeado", "x": 0.30, "y": 0.06, "tam": 0.07, "etiqueta": "Mapa", "accion": { "tipo": "tecla", "teclas": ["M"] } },
+    { "id": "diario", "tipo": "boton", "forma": "redondeado", "x": 0.38, "y": 0.06, "tam": 0.07, "etiqueta": "Diario", "accion": { "tipo": "tecla", "teclas": ["J"] } },
+    { "id": "inventario", "tipo": "boton", "forma": "redondeado", "x": 0.46, "y": 0.06, "tam": 0.07, "etiqueta": "Inv.", "accion": { "tipo": "tecla", "teclas": ["I"] } },
+    { "id": "cerrar", "tipo": "boton", "forma": "redondeado", "x": 0.54, "y": 0.06, "tam": 0.07, "etiqueta": "Esc", "accion": { "tipo": "tecla", "teclas": ["ESCAPE"] } },
+
+    { "id": "chat", "tipo": "barraChat", "x": 0.05, "y": 0.06, "tam": 0.08, "etiqueta": "Chat" },
+    { "id": "ir-menus", "tipo": "boton", "forma": "redondeado", "x": 0.95, "y": 0.06, "tam": 0.08, "etiqueta": "Menús", "accion": { "tipo": "perfil", "perfil": "movil-menus-crafting" } }
+  ]
+}

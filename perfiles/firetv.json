@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "firetv",
+  "nombre": "Fire TV",
+  "descripcion": "Sin táctil: todo con el mando Bluetooth. Solo se muestra la barra de chat y comandos al abrir el menú propio.",
+  "dispositivo": "firetv",
+  "modoTactil": "ninguno",
+  "opacidad": 0.8,
+  "elementos": [
+    { "id": "chat", "tipo": "barraChat", "x": 0.50, "y": 0.92, "tam": 0.08, "etiqueta": "Chat" },
+    { "id": "plugins", "tipo": "boton", "forma": "redondeado", "x": 0.80, "y": 0.92, "tam": 0.08, "etiqueta": "Plugins", "accion": { "tipo": "texto", "texto": "/xlplugins" } }
+  ]
+}
